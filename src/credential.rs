@@ -135,7 +135,7 @@ impl CredentialFlat {
         }
     }
 
-    pub fn try_unpack_into_credential(&self) -> Result<command::Credential, Status> {
+    pub fn try_unpack_into_credential(&self) -> Result<command::Credential<'_>, Status> {
         let mut cred = command::Credential {
             label: &self.label,
             touch_required: self.touch_required,
