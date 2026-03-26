@@ -2,9 +2,30 @@
 
 ## [Unreleased](https://github.com/nitrokey/trussed-secrets-app/tree/HEAD)
 
-[Full Changelog](https://github.com/nitrokey/trussed-secrets-app/compare/v0.15.0...HEAD)
+[Full Changelog](https://github.com/nitrokey/trussed-secrets-app/compare/v0.15.1...HEAD)
 
 -
+
+## [0.15.1](https://github.com/nitrokey/trussed-secrets-app/tree/v0.15.1) (2026-03-26)
+
+[Full Changelog](https://github.com/nitrokey/trussed-secrets-app/compare/v0.15.0...v0.15.1)
+
+**Security Fix: PIN Protection Key Isolation**
+
+- Fixed critical security issue where PIN-protected credentials could be decrypted with the Hardware encryption key
+- Added key type metadata (Hardware=0x01, PIN-based=0x02) to encrypted container format
+- `decrypt_content()` now respects key type and only attempts decryption with the correct key
+- PIN-protected credentials now properly require PIN verification before they can be accessed
+- Legacy credentials without key type metadata maintain backward compatibility
+
+**Technical Changes:**
+
+- `EncryptedDataContainer` now stores key type in serialized format
+- New `from_obj_with_key_type()` and `encrypt_message_with_key_type()` functions
+- Added `peek_key_type()` for reading key type without full deserialization
+- Added `WrongKeyType` error for decryption attempts with incorrect key type
+
+## [0.15.0](https://github.com/nitrokey/trussed-secrets-app/tree/v0.15.0) (2026-03-25)
 
 ## [0.15.0](https://github.com/nitrokey/trussed-secrets-app/tree/v0.15.0) (2026-03-25)
 
